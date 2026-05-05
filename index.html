@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>In House | Pizzaria Premium</title>
+  <meta name="description" content="Pizzaria premium com entrega em até 40 minutos. Pizzas artesanais feitas com ingredientes selecionados, direto na sua porta." />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="In House | Pizzaria Premium" />
+  <meta property="og:description" content="Pizzaria premium com entrega rápida. Pizzas artesanais feitas com ingredientes selecionados." />
+  <meta property="og:image"       content="img/pizza_margherita.png" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="In House | Pizzaria Premium" />
+  <meta name="twitter:description" content="Pizzaria premium com entrega rápida." />
+  <meta name="twitter:image"       content="img/pizza_margherita.png" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#c0392b" />
+
+  <!-- Favicon emoji SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ══════════════════════════════════════
+       ADMIN BANNER
+  ══════════════════════════════════════ -->
+  <div class="admin-banner" id="admin-banner" style="display: none;">
+    <i class="ri-shield-user-fill"></i> Você é o administrador
+    <button id="btn-admin-logout" class="btn-admin-logout">Sair do Modo Admin</button>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" id="nav-logo">
+        <span class="logo-icon">🍕</span>
+        <span class="logo-text">In <em>House</em></span>
+      </a>
+
+      <div class="nav-center">
+        <span class="status-badge" id="status-badge">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Verificando…</span>
+        </span>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#cardapio" class="btn btn-primary" id="btn-ver-cardapio">
+          <i class="ri-restaurant-line"></i> Ver Cardápio
+        </a>
+        <button class="cart-trigger" id="cart-trigger" aria-label="Abrir carrinho">
+          <i class="ri-shopping-cart-2-line"></i>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-particles" id="hero-particles"></div>
+
+    <div class="hero-content">
+      <span class="hero-tag">🔥 Entrega em até 40 minutos</span>
+      <h1 class="hero-title">
+        A Pizza Perfeita<br />
+        <span class="highlight">Até Você.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Ingredientes premium, massa artesanal e muito sabor — entregues quentinhos na sua porta.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#cardapio" class="btn btn-primary btn-lg" id="btn-fazer-pedido">
+          <i class="ri-fire-line"></i> Fazer Pedido
+        </a>
+        <button class="btn btn-yellow btn-lg" id="btn-meioameio-hero">
+          <i class="ri-split-cells-horizontal"></i> Meio a Meio
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>4.9★</strong><span>Avaliação</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>+2.000</strong><span>Pedidos/mês</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>40min</strong><span>Entrega</span></div>
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <div class="hero-glow"></div>
+      <img src="img/pizza_margherita.png" alt="Pizza premium In House" class="hero-pizza-img" />
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FEATURES STRIP
+  ══════════════════════════════════════ -->
+  <section class="features-strip">
+    <div class="features-container">
+      <div class="feature-item">
+        <i class="ri-timer-flash-line"></i>
+        <div><strong>Entrega Rápida</strong><span>Até 40 minutos</span></div>
+      </div>
+      <div class="feature-item">
+        <i class="ri-shield-star-line"></i>
+        <div><strong>Ingredientes Premium</strong><span>Selecionados diariamente</span></div>
+      </div>
+      <div class="feature-item">
+        <i class="ri-fire-line"></i>
+        <div><strong>Forno a Lenha</strong><span>Sabor autêntico</span></div>
+      </div>
+      <div class="feature-item">
+        <i class="ri-bike-line"></i>
+        <div><strong>Taxa de Entrega</strong><span>R$ 5,00 · Grátis acima de R$ 80</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       MEIO A MEIO STRIP
+  ══════════════════════════════════════ -->
+  <section class="meioameio-strip">
+    <div class="meioameio-strip-content">
+      <div class="meioameio-strip-text">
+        <h2>Não consegue escolher só um sabor?</h2>
+        <p>Monte sua pizza <strong>Meio a Meio</strong> com dois sabores que você mais ama!</p>
+      </div>
+      <button class="btn btn-yellow btn-lg" id="btn-meioameio-strip">
+        <i class="ri-split-cells-horizontal"></i> Montar Meio a Meio
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CARDÁPIO SECTION
+  ══════════════════════════════════════ -->
+  <section class="cardapio" id="cardapio">
+    <div class="section-header">
+      <span class="section-tag">Nosso Cardápio</span>
+      <h2 class="section-title">Escolha Sua <span class="highlight">Favorita</span></h2>
+      <p class="section-subtitle">Cada pizza é preparada com amor e os melhores ingredientes selecionados.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Categorias do cardápio">
+      <button class="cat-tab active" data-cat="todas"    role="tab" aria-selected="true"  id="tab-todas"><i class="ri-apps-2-line"></i> Todas</button>
+      <button class="cat-tab"        data-cat="salgadas" role="tab" aria-selected="false" id="tab-salgadas"><i class="ri-restaurant-line"></i> Salgadas</button>
+      <button class="cat-tab"        data-cat="doces"    role="tab" aria-selected="false" id="tab-doces"><i class="ri-cake-line"></i> Doces</button>
+      <button class="cat-tab"        data-cat="bebidas"  role="tab" aria-selected="false" id="tab-bebidas"><i class="ri-cup-line"></i> Bebidas</button>
+    </div>
+
+    <div class="pizza-grid" id="pizza-grid">
+      <!-- Cards gerados via JS -->
+    </div>
+    
+    <div style="text-align: center; margin-top: 48px; display: none;" id="admin-add-container">
+      <button class="btn btn-primary btn-lg" id="btn-admin-add-product" style="box-shadow: 0 0 20px rgba(46, 204, 113, 0.5); font-size: 1.1rem; padding: 16px 40px;"><i class="ri-add-circle-fill"></i> Criar Novo Produto</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════════════ -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-header">
+      <span class="section-tag">Avaliações</span>
+      <h2 class="section-title">O Que Nossos <span class="highlight">Clientes</span> Dizem</h2>
+      <p class="section-subtitle">Mais de 2.000 pedidos entregues com 4.9 estrelas de avaliação média.</p>
+    </div>
+    <div class="testimonials-grid" id="testimonials-grid">
+      <!-- Gerado via JS -->
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="logo-icon">🍕</span>
+        <span class="logo-text">In <em>House</em></span>
+      </div>
+      <p class="footer-hours"><i class="ri-time-line"></i> Seg–Dom: 18h às 01h &nbsp;·&nbsp; Aberto todos os dias <button id="btn-admin-trigger" style="background: none; border: none; color: #555; cursor: pointer; text-decoration: none; margin-left: 12px; font-size: 0.75rem; transition: 0.2s;" onmouseover="this.style.color='#f39c12';" onmouseout="this.style.color='#555';"><i class="ri-shield-keyhole-line"></i> Admin</button></p>
+      <p class="footer-tagline">Sabor premium, entrega rápida.</p>
+      <p class="footer-copy">© 2025 In House Pizzaria. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════
+       FLOATING WHATSAPP BUTTON
+  ══════════════════════════════════════ -->
+  <a class="whatsapp-float" id="whatsapp-float"
+     href="https://api.whatsapp.com/send?phone=5538991260787&text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20%F0%9F%8D%95"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Chamar no WhatsApp">
+    <i class="ri-whatsapp-line"></i>
+    <span class="whatsapp-float-label">Falar no WhatsApp</span>
+  </a>
+
+  <!-- ══════════════════════════════════════
+       CART SIDEBAR
+  ══════════════════════════════════════ -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <aside class="cart-sidebar" id="cart-sidebar" role="dialog" aria-label="Carrinho de compras">
+    <div class="cart-header">
+      <h2 class="cart-title"><i class="ri-shopping-cart-2-line"></i> Seu Carrinho</h2>
+      <button class="cart-close" id="cart-close" aria-label="Fechar carrinho">
+        <i class="ri-close-line"></i>
+      </button>
+    </div>
+
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">
+        <i class="ri-shopping-cart-line cart-empty-icon"></i>
+        <p>Seu carrinho está vazio.</p>
+        <span>Adicione pizzas deliciosas!</span>
+      </div>
+      <ul class="cart-list" id="cart-list"></ul>
+    </div>
+
+    <!-- Subtotal + entrega -->
+    <div class="cart-subtotal" id="cart-subtotal" style="display:none">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="subtotal-value">R$ 0,00</span>
+      </div>
+      <div class="subtotal-row">
+        <span>Entrega <small id="delivery-note"></small></span>
+        <span id="delivery-value">R$ 5,00</span>
+      </div>
+      <div class="subtotal-row subtotal-total">
+        <span>Total</span>
+        <span id="total-value">R$ 0,00</span>
+      </div>
+    </div>
+
+    <!-- Checkout form -->
+    <div class="checkout-form" id="checkout-form" style="display:none">
+      <h3 class="checkout-title"><i class="ri-map-pin-line"></i> Dados de Entrega</h3>
+
+      <div class="form-group">
+        <label for="input-nome">Nome completo</label>
+        <input type="text" id="input-nome" placeholder="Ex: João Silva" autocomplete="name" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="input-cep">CEP</label>
+          <input type="text" id="input-cep" placeholder="00000-000" maxlength="9" inputmode="numeric" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="input-endereco">Endereço completo</label>
+        <input type="text" id="input-endereco" placeholder="Rua, número, bairro" autocomplete="street-address" />
+      </div>
+
+      <div class="form-group">
+        <label for="select-pagamento">Forma de pagamento</label>
+        <select id="select-pagamento">
+          <option value="">Selecione…</option>
+          <option value="Pix">Pix</option>
+          <option value="Cartão">Cartão (débito/crédito)</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="troco-group" style="display:none">
+        <label for="input-troco">Troco para quanto?</label>
+        <input type="number" id="input-troco" placeholder="Ex: 100" min="0" step="0.01" />
+      </div>
+
+      <button class="btn btn-whatsapp btn-block" id="btn-finalizar" type="button">
+        <i class="ri-whatsapp-line"></i> Finalizar Pedido no WhatsApp
+      </button>
+    </div>
+
+    <!-- Checkout action button -->
+    <div class="cart-checkout-action" id="cart-checkout-action" style="display:none">
+      <button class="btn btn-primary btn-block" id="btn-ir-checkout" type="button">
+        <i class="ri-secure-payment-line"></i> Ir para Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════
+       MEIO A MEIO MODAL
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="meioameio-overlay">
+    <div class="modal meioameio-modal" id="meioameio-modal" role="dialog" aria-modal="true" aria-label="Monte sua pizza Meio a Meio">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Monte seu <em>Meio a Meio</em></h2>
+          <p class="modal-subtitle">Escolha o tamanho e dois sabores</p>
+        </div>
+        <button class="modal-close" id="meioameio-close" aria-label="Fechar">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <!-- Tamanho -->
+      <div class="modal-size-row">
+        <span class="modal-size-label">Tamanho:</span>
+        <div class="size-selector" id="meioameio-size-selector">
+          <button class="size-btn" data-size="P">P<small>25cm</small></button>
+          <button class="size-btn active" data-size="M">M<small>30cm</small></button>
+          <button class="size-btn" data-size="G">G<small>35cm</small></button>
+        </div>
+      </div>
+
+      <!-- Halves -->
+      <div class="modal-halves">
+        <div class="half-section">
+          <h3 class="half-title"><span class="half-number">1</span> 1ª Metade</h3>
+          <div class="half-grid" id="half1-grid"></div>
+        </div>
+        <div class="half-divider"><i class="ri-add-line"></i></div>
+        <div class="half-section">
+          <h3 class="half-title"><span class="half-number">2</span> 2ª Metade</h3>
+          <div class="half-grid" id="half2-grid"></div>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="meioameio-preview" id="meioameio-preview" style="display:none">
+        <div class="preview-halves">
+          <div class="preview-half">
+            <img id="preview-img1" src="" alt="1ª metade" />
+            <span id="preview-name1">—</span>
+          </div>
+          <span class="preview-plus">+</span>
+          <div class="preview-half">
+            <img id="preview-img2" src="" alt="2ª metade" />
+            <span id="preview-name2">—</span>
+          </div>
+        </div>
+        <div class="preview-info">
+          <span class="preview-price" id="preview-price">R$ 0,00</span>
+          <small>Preço baseado no sabor mais caro</small>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-cancel-meioameio">Cancelar</button>
+        <button class="btn btn-primary" id="btn-add-meioameio" disabled>
+          <i class="ri-add-circle-line"></i> Adicionar ao Carrinho
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       ORDER CONFIRMATION OVERLAY
+  ══════════════════════════════════════ -->
+  <div class="confirmation-overlay" id="confirmation-overlay">
+    <div class="confirmation-card">
+      <div class="confirmation-icon">✅</div>
+      <h2 class="confirmation-title">Pedido Enviado!</h2>
+      <p class="confirmation-text">
+        Seu pedido foi encaminhado ao WhatsApp da pizzaria.<br />
+        Aguarde a confirmação e logo sua pizza chegará!
+      </p>
+      <div class="confirmation-info">
+        <span><i class="ri-timer-line"></i> Tempo estimado: <strong>30–40 min</strong></span>
+      </div>
+      <button class="btn btn-primary" id="btn-confirmation-close">
+        <i class="ri-check-line"></i> Entendido
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ══════════════════════════════════════
+       ADMIN: LOGIN MODAL
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="admin-login-overlay">
+    <div class="modal" id="admin-login-modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Acesso <em>Restrito</em></h2>
+          <p class="modal-subtitle">Faça login para gerenciar o cardápio</p>
+        </div>
+        <button class="modal-close" id="admin-login-close" aria-label="Fechar">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="checkout-form" style="display: flex;">
+        <div class="form-group">
+          <label for="admin-email">E-mail</label>
+          <input type="email" id="admin-email" placeholder="Ex: pizza@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Senha</label>
+          <input type="password" id="admin-password" placeholder="Sua senha" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-admin-cancel">Cancelar</button>
+        <button class="btn btn-primary" id="btn-admin-login">
+          <i class="ri-login-box-line"></i> Entrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       ADMIN: EDIT PRODUCT MODAL
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="admin-edit-overlay">
+    <div class="modal" id="admin-edit-modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="admin-edit-title">Produto</h2>
+          <p class="modal-subtitle">Preencha os dados do item</p>
+        </div>
+        <button class="modal-close" id="admin-edit-close" aria-label="Fechar">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="checkout-form" style="display: flex;">
+        <input type="hidden" id="admin-edit-id" />
+        
+        <div class="form-group">
+          <label for="admin-edit-name">Nome do Produto</label>
+          <input type="text" id="admin-edit-name" placeholder="Ex: Pizza Margherita" />
+        </div>
+
+        <div class="form-row" style="grid-template-columns: 1fr 1fr;">
+          <div class="form-group">
+            <label for="admin-edit-category">Categoria</label>
+            <select id="admin-edit-category">
+              <option value="salgadas">Salgadas</option>
+              <option value="doces">Doces</option>
+              <option value="bebidas">Bebidas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="admin-edit-price">Preço Base (R$)</label>
+            <input type="number" id="admin-edit-price" placeholder="49.90" step="0.01" />
+          </div>
+        </div>
+
+        <div class="form-row" style="grid-template-columns: 1fr 1fr;">
+          <div class="form-group">
+            <label for="admin-edit-badge">Etiqueta (Opcional)</label>
+            <input type="text" id="admin-edit-badge" placeholder="Ex: Novo, Top" />
+          </div>
+          <div class="form-group">
+            <label style="display:flex; align-items:center; height:100%; gap: 10px; cursor: pointer;">
+              <input type="checkbox" id="admin-edit-hassize" style="width: auto; accent-color: var(--clr-red-bright);" />
+              <span style="font-size: 14px;">Possui tamanhos? (P, M, G)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Imagem do Produto (Será reduzida automaticamente)</label>
+          <div style="display: flex; gap: 12px; align-items: center; justify-content: flex-start; margin-top: 4px;">
+            <img id="admin-edit-image-preview" src="img/pizza_margherita.png" alt="Prévia" style="width: 54px; height: 54px; border-radius: 12px; object-fit: cover; border: 2px solid var(--clr-border);" />
+            <input type="file" id="admin-edit-image-file" accept="image/*" style="flex: 1; padding: 6px; cursor: pointer; color: var(--clr-text-muted);" />
+            <input type="hidden" id="admin-edit-image-data" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="admin-edit-desc">Descrição</label>
+          <input type="text" id="admin-edit-desc" placeholder="Ingredientes..." />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-admin-edit-cancel">Cancelar</button>
+        <button class="btn btn-primary" id="btn-admin-edit-save">
+          <i class="ri-save-line"></i> Salvar Produto
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

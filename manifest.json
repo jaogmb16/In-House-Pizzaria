@@ -1,0 +1,18 @@
+{
+  "name": "In House Pizzaria",
+  "short_name": "In House",
+  "description": "Pizzaria premium com entrega rápida. Peça sua pizza artesanal agora!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#c0392b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "img/pizza_margherita.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
